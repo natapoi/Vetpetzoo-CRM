@@ -3,6 +3,8 @@ const router = express.Router();
 
 // Importación del controlador que contiene la lógica de negocio para los usuarios
 const UsuarioController = require('../controllers/UsuarioController');
+const verificarToken = require('../middlewares/authMiddleware');
+const verificarRol = require('../middlewares/roleMiddleware');
 
 // Mensaje de depuración en consola para verificar que el controlador se importe correctamente como un objeto
 console.log("=== comprobando ===", UsuarioController);
@@ -25,7 +27,7 @@ router.post('/usuarios', UsuarioController.registrarUsuario);
  * @desc    Obtener la lista completa de todos los usuarios registrados
  * @access  Privado
  */
-router.get('/usuarios', UsuarioController.listarUsuario);
+router.get('/usuarios', verificarToken, verificarRol('ADMIN'), UsuarioController.listarUsuario);
 
 /**
  * @route   GET /api/usuarios/:idUsuario
@@ -33,15 +35,15 @@ router.get('/usuarios', UsuarioController.listarUsuario);
  * @param   {string/int} idUsuario - Identificador único del usuario enviado en la URL
  * @access  Privado
  */
-router.get('/usuarios/:idUsuario', UsuarioController.buscarUsuarioporId);
-
+router.get('/usuarios/:idUsuario', verificarToken, verificarRol('ADMIN'), UsuarioController.buscarUsuarioporId);
+    
 /**
  * @route   PUT /api/usuarios/:idUsuario
  * @desc    Actualizar de forma completa los datos de un usuario existente
  * @param   {string/int} idUsuario - Identificador único del usuario a modificar
  * @access  Privado
  */
-router.put('/usuarios/:idUsuario', UsuarioController.modificarUsuario);
+router.put('/usuarios/:idUsuario',verificarToken, verificarRol('ADMIN'), UsuarioController.modificarUsuario);
 
 /**
  * @route   PATCH /api/usuarios/:idUsuario
@@ -49,7 +51,7 @@ router.put('/usuarios/:idUsuario', UsuarioController.modificarUsuario);
  * @param   {string/int} idUsuario - Identificador único del usuario a desactivar
  * @access  Privado
  */
-router.patch('/usuarios/:idUsuario', UsuarioController.desactivarUsuario);
+router.patch('/usuarios/:idUsuario', verificarToken,verificarRol('ADMIN'), UsuarioController.desactivarUsuario);
 
 /**
  * @route   POST /api/usuarios/login

@@ -9,6 +9,13 @@ const pool = require('./config/database');
 
 // Importa el enrutador encargado de los endpoints del módulo de usuarios
 const usuarioRoutes = require('./routes/UsuarioRoutes');
+const clienteRoutes = require('./routes/ClienteRoutes');
+const mascotaRoutes = require('./routes/MascotaRoutes');
+const veterinarioRoutes = require('./routes/VeterinarioRoutes');
+const citaRoutes = require('./routes/CitasRoutes');
+const HistorialClinicoRoutes = require('./routes/HistorialClinicoRoutes');
+const VacunasRoutes = require('./routes/VacunasRoutes');
+const VacunaMascotaRoutes = require('./routes/VacunaMascotaRoutes');
 
 // Inicializa la aplicación de Express
 const app = express();
@@ -39,6 +46,14 @@ app.use(express.static('public'));
 
 // Enlaza las rutas de usuarios bajo el prefijo global '/api' (Ej: /api/usuarios, /api/usuarios/login)
 app.use('/api', usuarioRoutes);
+app.use('/api', clienteRoutes);
+app.use('/api', mascotaRoutes);
+app.use('/api', veterinarioRoutes);
+app.use('/api', citaRoutes);
+app.use('/api', HistorialClinicoRoutes);
+app.use('/api', VacunasRoutes);
+app.use('/api', VacunaMascotaRoutes);
+
 
 /**
  * -------------------------------------------------------------
@@ -50,7 +65,7 @@ app.use('/api', usuarioRoutes);
 const PORT = process.env.PORT || 3000;
 
 // Configura la aplicación para escuchar peticiones entrantes en el puerto asignado
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
     console.log(`Servidor ejecutándose en el puerto ${PORT}`);
 });
 
