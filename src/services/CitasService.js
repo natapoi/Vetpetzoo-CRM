@@ -36,6 +36,7 @@ const validarDatos = (datos) => {
     }
 };
 
+
 const validarRelaciones = async (datos, idUsuario) => {
     const usuario = await citaRepository.obtenerUsuarioPorId(idUsuario);
 
@@ -51,6 +52,14 @@ const validarRelaciones = async (datos, idUsuario) => {
         throw new Error('El veterinario seleccionado no existe');
     }
 
+    const usuarioVeterinario = await citaRepository.obtenerUsuarioPorId(
+        veterinario.id_usuario
+    );
+
+    if (!usuarioVeterinario || usuarioVeterinario.rol !== 'VETERINARIO') {
+        throw new Error('El perfil seleccionado no corresponde a un veterinario válido');
+    }
+
     const mascota = await citaRepository.verificarMascotaCliente(
         datos.idMascota,
         idUsuario
@@ -60,6 +69,7 @@ const validarRelaciones = async (datos, idUsuario) => {
         throw new Error('La mascota no existe o no pertenece a este cliente');
     }
 };
+
 
 const registrarCita = async (datos, idUsuario) => {
     validarDatos(datos);
@@ -95,6 +105,7 @@ const listarCitasVeterinario = async (idUsuario) => {
     return await citaRepository.obtenerCitasDeVeterinario(idUsuario);
 };
 
+
 const modificarCita = async (idCita, datos) => {
     validarDatos(datos);
 
@@ -106,8 +117,15 @@ const modificarCita = async (idCita, datos) => {
 
     await validarRelaciones(datos, cita.id_usuario);
 
-    return await citaRepository.actualizarCita(idCita, datos);
+    return await citaRepository.actualizarCita(idCita, {
+        fecha: datos.fecha,
+        hora: datos.hora,
+        motivo: datos.motivo,
+        idVeterinario: datos.idVeterinario,
+        idMascota: datos.idMascota
+    });
 };
+
 
 const cambiarEstadoCita = async (idCita, estado) => {
     if (!estadosPermitidos.includes(estado)) {

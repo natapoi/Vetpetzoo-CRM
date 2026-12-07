@@ -139,7 +139,12 @@ const obtenerCitasDeCliente = async (idUsuario) => {
 
 const obtenerCitasDeVeterinario = async (idUsuario) => {
     const [filas] = await db.query(
-        `SELECT c.*, m.nombre AS nombre_mascota,
+        `SELECT c.*,
+                m.nombre AS nombre_mascota,
+                m.especie,
+                m.raza,
+                m.edad,
+                m.peso,
                 u.nombre AS nombre_cliente,
                 u.apellido AS apellido_cliente
          FROM citas c
@@ -153,6 +158,7 @@ const obtenerCitasDeVeterinario = async (idUsuario) => {
 
     return filas;
 };
+
 
 const actualizarCita = async (idCita, cita) => {
     const [resultado] = await db.query(

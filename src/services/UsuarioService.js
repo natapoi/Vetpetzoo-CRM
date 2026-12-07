@@ -46,13 +46,30 @@ const registrarUsuario = async (datosusuario) => {
         return usuario;
     };
 
-    const modificarUsuario = async (idUsuario, usuario) => {
-        const usuarioExistente = await UsuarioRepository.obtenerUsuarioporId(idUsuario);
-        if (!usuarioExistente) {
-            throw new Error('Usuario no encontrado');
-        }
-        return await UsuarioRepository.actualizarUsuario(idUsuario, usuario);
+   const modificarUsuario = async (idUsuario, usuario) => {
+    const usuarioExistente = await UsuarioRepository.obtenerUsuarioporId(idUsuario);
+
+    if (!usuarioExistente) {
+        throw new Error('Usuario no encontrado');
+    }
+
+    let contraseñaFinal = usuarioExistente.contraseña;
+
+    // Si se envía una contraseña nueva, se cifra.
+    if (usuario.contraseña && usuario.contraseña.trim() !== '') {
+        contraseñaFinal = await bcrypt.hash(usuario.contraseña, 10);
+    }
+
+    const usuarioActualizado = {
+        ...usuario,
+        contraseña: contraseñaFinal
     };
+
+    return await UsuarioRepository.actualizarUsuario(
+        idUsuario,
+        usuarioActualizado
+    );
+};
 
     const desactivarUsuario = async (idUsuario) => {
         const usuarioExistente = await UsuarioRepository.obtenerUsuarioporId(idUsuario);
