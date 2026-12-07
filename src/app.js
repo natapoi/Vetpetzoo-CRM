@@ -3,6 +3,7 @@ require('dotenv').config();
 
 const express = require('express');
 const cors = require('cors');
+const path = require('path');
 
 // Importa la conexión a la base de datos (se ejecuta para verificar la conexión inicial)
 const pool = require('./config/database');
@@ -36,7 +37,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Sirve archivos estáticos (imágenes, CSS, HTML) ubicados en la carpeta pública del proyecto ('public')
-app.use(express.static('public'));
+app.use(express.static(path.join(__dirname, '../public')));
 
 /**
  * -------------------------------------------------------------
